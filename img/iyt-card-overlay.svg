@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   viewBox="250 92 700 460"
+   role="img"
+   aria-label="Обучение IYT и навигация"
+   version="1.1"
+   id="svg41"
+   sodipodi:docname="iyt-course.svg"
+   inkscape:version="1.2.2 (732a01da63, 2022-12-09)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview43"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     showgrid="false"
+     inkscape:zoom="1.1013158"
+     inkscape:cx="491.68459"
+     inkscape:cy="380.908"
+     inkscape:window-width="1920"
+     inkscape:window-height="1018"
+     inkscape:window-x="-8"
+     inkscape:window-y="-8"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg41" />
+  <defs
+     id="defs15">
+    <linearGradient
+       id="bg"
+       x1="0"
+       y1="0"
+       x2="1"
+       y2="1">
+      <stop
+         offset="0"
+         stop-color="#20282B"
+         id="stop2" />
+      <stop
+         offset=".58"
+         stop-color="#586063"
+         id="stop4" />
+      <stop
+         offset="1"
+         stop-color="#8F2726"
+         id="stop6" />
+    </linearGradient>
+    <linearGradient
+       id="paper"
+       x1="202.66087"
+       y1="155.43208"
+       x2="770.11131"
+       y2="722.88251"
+       gradientTransform="matrix(1.2335879,0,0,0.81064348,0.90800478,-33.596177)"
+       gradientUnits="userSpaceOnUse">
+      <stop
+         offset="0"
+         stop-color="#ffffff"
+         id="stop9" />
+      <stop
+         offset="1"
+         stop-color="#F2F0ED"
+         id="stop11" />
+    </linearGradient>
+    <filter
+       id="shadow"
+       x="0"
+       y="0"
+       width="1"
+       height="1">
+      <feDropShadow
+         dx="0"
+         dy="18"
+         stdDeviation="20"
+         flood-color="#000"
+         flood-opacity=".28" />
+    </filter>
+  </defs>
+  <rect
+     x="250.908"
+     y="92.403824"
+     width="700"
+     height="460"
+     rx="34"
+     fill="url(#paper)"
+     id="rect23"
+     style="fill:url(#paper)" />
+  <path
+     d="m 703.63202,279.11589 h 134 m -134,42 h 104 m -104,42 h 150"
+     stroke="#20282b"
+     stroke-width="10"
+     stroke-linecap="round"
+     opacity="0.26"
+     id="path35" />
+  <path
+     d="M516 304l-26 26-46 18 20-44 26-26z"
+     fill="#8F2726"
+     id="path33" />
+  <path
+     d="M490 252v156M412 330h156"
+     stroke="#20282B"
+     stroke-width="5"
+     opacity=".45"
+     id="path31" />
+  <path
+     d="M330 420c122-82 248-70 372-20 66 26 128 34 182-18"
+     fill="none"
+     stroke="#586063"
+     stroke-width="7"
+     stroke-linecap="round"
+     opacity=".65"
+     id="path27" />
+  <circle
+     cx="490"
+     cy="330"
+     r="78"
+     fill="none"
+     stroke="#20282B"
+     stroke-width="8"
+     opacity=".72"
+     id="circle29" />
+  <path
+     d="M312 236c132 40 205-64 338-20 108 35 180 2 242-44"
+     fill="none"
+     stroke="#8F2726"
+     stroke-width="8"
+     stroke-linecap="round"
+     opacity=".8"
+     id="path25" />
+</svg>
