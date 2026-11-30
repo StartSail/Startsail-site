@@ -600,6 +600,22 @@ h3 {
     border-radius:20px
   }
 }
+
+/* Ссылка на галерею остаётся видимой на мобильных устройствах. */
+.nav a.gallery-link {
+  display:inline-flex;
+  align-items:center;
+  white-space:nowrap;
+}
+@media (max-width:520px) {
+  .header-inner { gap:8px; }
+  .nav { gap:4px; }
+  .nav a.gallery-link, .nav a.button { padding:10px 8px; }
+}
+@media (max-width:360px) {
+  .logo img { width:100px; }
+  .nav { font-size:13px; }
+}
   </style>
  </head>
  <body>
@@ -614,6 +630,9 @@ h3 {
      </a>
      <a href="iyt.html">
       IYT
+     </a>
+     <a class="gallery-link" href="gallery.html">
+      Галерея
      </a>
      <a class="button" href="events.html">
       Календарь
