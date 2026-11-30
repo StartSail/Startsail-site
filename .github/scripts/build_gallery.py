@@ -47,13 +47,19 @@ def media_date(path):
                         return date, 'metadata'
         else:
             result = subprocess.run(['ffprobe', '-v', 'error', '-show_entries',
-                'format_tags=creation_time:stream_tags=creation_time', '-of', 'json', str(path)],
+                'format_tags:stream_tags', '-of', 'json', str(path)],
                 capture_output=True, text=True, check=True, timeout=30)
             data = json.loads(result.stdout)
-            for item in [data.get('format', {}), *data.get('streams', [])]:
-                date = parse_date(item.get('tags', {}).get('creation_time'))
-                if date:
-                    return date, 'metadata'
+            # A recording date (e.g. QuickTime) is preferable to the
+            # container creation time, which can be reset by video exports.
+            tags = [{key.lower(): value for key, value in item.get('tags', {}).items()}
+                    for item in [data.get('format', {}), *data.get('streams', [])]]
+            for key in ('com.apple.quicktime.creationdate', 'creation_date',
+                        'date', 'creation_time'):
+                for item in tags:
+                    date = parse_date(item.get(key))
+                    if date:
+                        return date, 'metadata'
     except (OSError, ValueError, TypeError, subprocess.SubprocessError) as error:
         print(f'Metadata unavailable: {path.name}: {error}')
     return None
@@ -77,7 +83,14 @@ def filename_date(path):
 
 
 def file_date(path):
-    date = media_date(path) or filename_date(path)
+    named = filename_date(path)
+    # An explicit date at the beginning of a filename is a manual override
+    # for either media type. Camera-style video filenames also take priority
+    # over container metadata, which may describe transcoding, not filming.
+    explicit = re.match(r'^20\d{2}[-_.]\d{2}[-_.]\d{2}(?!\d)', path.stem)
+    if named and (explicit or path.suffix.lower() == '.mp4'):
+        return named
+    date = media_date(path) or named
     if date:
         return date
     # Full Git history, including renames, gives the original addition date.
@@ -152,7 +165,9 @@ def build(output):
             items.append({'src': url(relative), 'category': category, 'type': 'video' if video else 'photo',
                           'date': date.isoformat(), 'dateSource': source, 'poster': poster})
             print(f'{date.isoformat()} [{source}] {relative}')
-    items.sort(key=lambda item: (item['date'], item['src']), reverse=True)
+    # One chronological sequence for every category and media type.
+    # Compare actual UTC instants, never file type or the date source.
+    items.sort(key=lambda item: (datetime.fromisoformat(item['date']), item['src']), reverse=True)
     data = 'window.galleryItems = ' + json.dumps(items, ensure_ascii=True, indent=2) + ';\n'
     (output / 'gallery-data.js').write_text(data, encoding='utf-8')
     # Version the generated index URL so a new deployment cannot reuse an old index.
