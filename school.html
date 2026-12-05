@@ -633,6 +633,25 @@ h3 {
 .yacht-controls button:hover {background:var(--warm);}
 .yacht-counter {font-size:14px;font-weight:800;color:var(--graphite);font-variant-numeric:tabular-nums;}
 @media(max-width:520px){.yacht-slide {height:clamp(270px,105vw,420px);}}
+   .viewer video { display:block; max-width:100%; max-height:100%; width:auto; height:auto; object-fit:contain; }
+   .viewer-error { text-align:center; line-height:1.5; }
+   .viewer { position:fixed; inset:0; z-index:100; display:grid; grid-template-columns:auto minmax(0,1fr) auto; grid-template-rows:auto minmax(0,1fr) auto; align-items:center; gap:12px; padding:18px; background:rgba(18,23,25,.97); color:white; }
+   .viewer[hidden] { display:none; }
+   .viewer figure { margin:0; height:100%; min-height:0; display:flex; align-items:center; justify-content:center; }
+   .viewer img { display:block; max-width:100%; max-height:100%; width:auto; height:auto; object-fit:contain; }
+   .viewer button { border:0; border-radius:50%; width:44px; height:44px; color:white; background:rgba(255,255,255,.15); font-size:26px; }
+   .viewer button:hover { background:rgba(255,255,255,.3); }
+   .viewer button:disabled { opacity:.35; cursor:default; }
+   .viewer-close { grid-column:3; grid-row:1; justify-self:end; }
+   .viewer-prev { grid-column:1; grid-row:2; }
+   .viewer figure { grid-column:2; grid-row:2; }
+   .viewer-next { grid-column:3; grid-row:2; }
+   .viewer-caption { grid-column:1/-1; grid-row:3; text-align:center; min-height:1.5em; }
+    .viewer { padding:8px; gap:5px; }
+    .viewer button { width:36px; height:36px; }
+.viewer button {font-family:inherit;cursor:pointer;}
+@media(max-width:520px){.viewer {padding:8px;gap:5px;}.viewer button {width:36px;height:36px;}}
+.instructor-photos a:not([hidden]){cursor:pointer;}
 </style>
   <link rel="canonical" href="https://startsail.ru/school.html"/>
   <meta name="robots" content="index, follow, max-image-preview:large"/>
@@ -916,6 +935,13 @@ h3 {
     <p><a href="events.html">Даты курсов, стоимость и свободные места</a> · <a href="gallery.html">Фото и видео школы</a></p>
    </section>
   </main>
+  <div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Просмотр материала" hidden>
+   <button class="viewer-close" id="close" type="button" aria-label="Закрыть">×</button>
+   <button class="viewer-prev" id="prev" type="button" aria-label="Предыдущий материал">‹</button>
+   <figure id="mediaFrame"></figure>
+   <button class="viewer-next" id="next" type="button" aria-label="Следующий материал">›</button>
+   <div class="viewer-caption" id="caption" aria-live="polite"></div>
+  </div>
   <footer class="footer" id="contacts">
    <div class="footer-inner">
     <div>
@@ -943,5 +969,47 @@ h3 {
     </div>
    </div>
   </footer>
+<script>
+(() => {
+ const viewer=document.getElementById('viewer'), frame=document.getElementById('mediaFrame'), caption=document.getElementById('caption');
+ const close=document.getElementById('close'), prev=document.getElementById('prev'), next=document.getElementById('next');
+ const sections=[...document.querySelectorAll('.header,.main,.footer')];
+ let photos=[], current=0, opener=null, touchStart=null, oldOverflow='';
+ function show(){
+  const source=photos[current].querySelector('img'), img=document.createElement('img');
+  img.alt=source.alt;
+  img.addEventListener('error',()=>{const p=document.createElement('p');p.className='viewer-error';p.textContent='Не удалось открыть фотографию.';img.replaceWith(p);});
+  frame.replaceChildren(img); img.src=photos[current].href;
+  caption.textContent='Инструктор · '+(current+1)+' / '+photos.length;
+  prev.disabled=next.disabled=photos.length<2;
+ }
+ function move(step){if(photos.length<2)return;current=(current+step+photos.length)%photos.length;show();}
+ function closeItem(){
+  viewer.hidden=true;frame.replaceChildren();document.body.style.overflow=oldOverflow;
+  sections.forEach(section=>section.inert=false);if(opener)opener.focus({preventScroll:true});
+ }
+ document.querySelectorAll('.instructor-photos a').forEach(link=>{
+  link.setAttribute('aria-haspopup','dialog');
+  link.addEventListener('click',event=>{
+   if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+   event.preventDefault();photos=[...document.querySelectorAll('.instructor-photos a:not([hidden])')];
+   current=photos.indexOf(link);if(current<0)return;
+   opener=link;oldOverflow=document.body.style.overflow;viewer.hidden=false;document.body.style.overflow='hidden';
+   sections.forEach(section=>section.inert=true);show();close.focus();
+  });
+ });
+ close.addEventListener('click',closeItem);prev.addEventListener('click',()=>move(-1));next.addEventListener('click',()=>move(1));
+ viewer.addEventListener('click',event=>{if(event.target===viewer||event.target===frame)closeItem();});
+ document.addEventListener('keydown',event=>{
+  if(viewer.hidden)return;
+  if(event.key==='Escape'){event.preventDefault();closeItem();}
+  else if(event.key==='ArrowLeft'){event.preventDefault();move(-1);}
+  else if(event.key==='ArrowRight'){event.preventDefault();move(1);}
+ });
+ viewer.addEventListener('touchstart',event=>{touchStart=event.target.closest('button')?null:event.changedTouches[0].clientX;},{passive:true});
+ viewer.addEventListener('touchend',event=>{if(touchStart===null)return;const dx=event.changedTouches[0].clientX-touchStart;if(Math.abs(dx)>50)move(dx<0?1:-1);touchStart=null;},{passive:true});
+ viewer.addEventListener('touchcancel',()=>{touchStart=null;});
+})();
+</script>
  </body>
 </html>
