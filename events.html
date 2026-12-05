@@ -373,6 +373,14 @@ h1  {
   .logo img { width:100px; }
   .nav { font-size:13px; }
 }
+   .course-cost {margin:24px 0;}
+   .course-cost-grid {display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+   .course-cost-card {padding:20px;background:var(--warm);border-radius:16px;}
+   .course-cost-card h3 {color:var(--graphite-dark);}
+   .course-cost-card ul {margin:0;padding-left:22px;}
+   .course-cost-card li+li {margin-top:6px;}
+   #course-cost {scroll-margin-top:100px;}
+   @media(max-width:650px){.course-cost-grid {grid-template-columns:1fr;}}
   </style>
   <link rel="canonical" href="https://startsail.ru/events.html"/>
   <meta name="robots" content="index, follow, max-image-preview:large"/>
@@ -521,6 +529,28 @@ h1  {
     </div>
    </section>
    <p class="intro-links">Обучение проходит на русском языке. <a href="iyt.html">Программа 14-дневного курса IYT</a> · <a href="school.html#yacht">Яхта и условия проживания</a></p>
+   <section class="answer-section course-cost" id="course-cost" aria-labelledby="course-cost-title">
+    <h2 id="course-cost-title">Что входит в стоимость обучения</h2>
+    <div class="course-cost-grid">
+     <div class="course-cost-card">
+      <h3>Включено в стоимость</h3>
+      <ul>
+       <li>Теоретическое и практическое обучение</li>
+       <li>Итоговый экзамен</li>
+       <li>Оформление сертификатов IYT</li>
+       <li>Топливо и стоянки в маринах</li>
+       <li>Финальная уборка яхты</li>
+      </ul>
+     </div>
+     <div class="course-cost-card">
+      <h3>Не включено в стоимость</h3>
+      <ul>
+       <li>Билеты до места обучения</li>
+       <li>Питание</li>
+      </ul>
+     </div>
+    </div>
+   </section>
    <section aria-live="polite" class="events" id="events">
     <!-- EVENTS:START -->
     <p class="message">Уточните ближайшие даты по адресу <a href="mailto:info@startsail.ru">info@startsail.ru</a>.</p>
