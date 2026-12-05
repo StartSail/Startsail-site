@@ -623,12 +623,12 @@ h3 {
 
 /* Original yacht photographs, swipeable without JavaScript. */
 .yacht-carousel {position:relative; margin:24px 0 6px;}
-.yacht-track {display:flex; gap:14px; overflow-x:auto; scroll-snap-type:x mandatory; overscroll-behavior-x:contain; scrollbar-width:none; padding-bottom:2px;}
+.yacht-track {--yacht-preview-height:clamp(250px,28vw,340px); display:flex; align-items:flex-start; gap:14px; overflow-x:auto; scroll-snap-type:x mandatory; overscroll-behavior-x:contain; scrollbar-width:none; padding-bottom:2px;}
 .yacht-track::-webkit-scrollbar {display:none;}
-.yacht-slide {flex:0 0 calc((100% - 14px)/2); min-width:0; margin:0; scroll-snap-align:start; height:clamp(250px,28vw,340px); border-radius:20px; overflow:hidden; background:var(--warm); border:1px solid var(--line);}
-.yacht-slide a {display:flex; height:100%; width:100%; align-items:center; justify-content:center; cursor:pointer;}
+.yacht-slide {flex:0 0 auto; width:max-content; min-width:0; margin:0; scroll-snap-align:start; border-radius:20px; overflow:hidden; background:var(--warm); border:1px solid var(--line);}
+.yacht-slide a {display:block; width:max-content; cursor:pointer;}
 .yacht-slide a:focus-visible {outline:3px solid var(--red);outline-offset:-4px;}
-.yacht-slide img {display:block; width:100%; height:100%; object-fit:cover;}
+.yacht-slide img {display:block; width:auto; height:var(--yacht-preview-height); max-width:none; max-height:none; object-fit:contain;}
 .yacht-slide.yacht-plan {background:#fff;}
 .yacht-slide.yacht-plan img {object-fit:contain;}
 .yacht-controls:not([hidden]) {display:flex; align-items:center; justify-content:center; gap:22px; margin-top:12px;}
@@ -636,7 +636,7 @@ h3 {
 .yacht-controls button:hover {background:var(--warm);}
 .yacht-controls button:disabled {opacity:.35;cursor:default;}
 .yacht-counter {font-size:14px;font-weight:800;color:var(--graphite);font-variant-numeric:tabular-nums;}
-@media(max-width:700px){.yacht-slide {flex-basis:100%;height:clamp(240px,72vw,420px);}.yacht-slide img {object-fit:contain;}}
+@media(max-width:700px){.yacht-track {--yacht-preview-height:clamp(180px,58vw,280px);}}
 
    .viewer video { display:block; max-width:100%; max-height:100%; width:auto; height:auto; object-fit:contain; }
    .viewer-error { text-align:center; line-height:1.5; }
@@ -877,13 +877,13 @@ h3 {
       const next = carousel.querySelector('.yacht-next');
       if (!slides.length) return;
       const maxScroll = () => Math.max(0, track.scrollWidth - track.clientWidth);
-      const positions = () => [...new Set(slides.map(slide => Math.round(Math.min(maxScroll(), Math.max(0, slide.offsetLeft - slides[0].offsetLeft)))))];
+      const positions = () => [...new Set([...slides.map(slide => Math.round(Math.min(maxScroll(), Math.max(0, slide.offsetLeft - slides[0].offsetLeft)))), maxScroll()])].sort((a,b)=>a-b);
       const show = () => {
        const left = track.scrollLeft, right = left + track.clientWidth;
        const visible = slides.map((slide,i) => {
         const start = slide.offsetLeft - slides[0].offsetLeft;
         const overlap = Math.min(right,start+slide.offsetWidth)-Math.max(left,start);
-        return overlap > slide.offsetWidth/2 ? i+1 : 0;
+        return overlap > Math.min(slide.offsetWidth, track.clientWidth)/2 ? i+1 : 0;
        }).filter(Boolean);
        controls.hidden = maxScroll() < 2;
        prev.disabled = next.disabled = controls.hidden;
@@ -903,6 +903,8 @@ h3 {
        if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();go(e.key==='ArrowLeft'?-1:1);}
       });
       window.addEventListener('resize',show,{passive:true});
+      slides.forEach(slide => slide.querySelector('img')?.addEventListener('load',show,{once:true}));
+      if ('ResizeObserver' in window) { const observer = new ResizeObserver(show); observer.observe(track); slides.forEach(slide => observer.observe(slide)); }
       show();
      })();
     </script>
