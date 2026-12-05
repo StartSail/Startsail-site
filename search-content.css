@@ -32,3 +32,28 @@ a:focus-visible, button:focus-visible { outline:3px solid var(--red); outline-of
 .event, #program, #yacht, #instructor, #course-dates, #faq { scroll-margin-top:100px; }
 @media (max-width:750px) { .fact-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media (max-width:380px) { .fact-grid { grid-template-columns:1fr; } }
+
+/* Shared mobile navigation; existing desktop navigation stays unchanged. */
+.nav .mobile-menu, .nav .mobile-calendar {display:none;}
+@media (max-width:900px) {
+  .header .header-inner .nav {display:flex;align-items:center;gap:8px;position:relative;}
+  .header .nav > a {display:none;}
+  .header .nav > .mobile-calendar {display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:10px 12px;background:var(--red);color:white;border-radius:999px;}
+  .header .nav > .mobile-calendar:hover {background:var(--red-dark);color:white;}
+  .header .nav > .mobile-menu {display:block;position:relative;}
+  .mobile-menu summary {display:flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:9px 11px;list-style:none;cursor:pointer;border:1px solid var(--line);border-radius:999px;background:white;color:var(--graphite-dark);font:inherit;white-space:nowrap;}
+  .mobile-menu summary::-webkit-details-marker {display:none;}
+  .mobile-menu summary:focus-visible {outline:3px solid var(--red);outline-offset:3px;}
+  .mobile-menu summary svg {width:18px;height:18px;flex:none;}
+  .mobile-menu .menu-chevron {width:12px;height:12px;transition:transform .15s;}
+  .mobile-menu[open] .menu-chevron {transform:rotate(180deg);}
+  .mobile-menu-panel {position:absolute;right:0;top:calc(100% + 10px);min-width:174px;padding:6px;background:white;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);z-index:20;}
+  .header .nav .mobile-menu-panel a {display:block;padding:12px 14px;border-radius:10px;line-height:1.25;color:var(--graphite-dark);}
+  .header .nav .mobile-menu-panel a:hover,.header .nav .mobile-menu-panel a[aria-current="page"] {background:var(--warm);color:var(--red);}
+}
+@media (max-width:380px) {
+  .header .header-inner .nav {gap:5px;}
+  .mobile-menu summary {padding:8px 9px;gap:5px;}
+  .header .nav > .mobile-calendar {padding:10px 9px;}
+}
+@media (prefers-reduced-motion:reduce) {.mobile-menu .menu-chevron {transition:none;}}
