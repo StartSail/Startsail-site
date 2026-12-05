@@ -614,7 +614,13 @@ h3 {
   .logo img { width:100px; }
   .nav { font-size:13px; }
 }
-  </style>
+  
+.instructor-photos {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px;}
+.instructor-photos:has(a:not([hidden])) {margin:20px 0 24px;}
+.instructor-photos a:not([hidden]) {display:block; overflow:hidden; border-radius:16px; background:var(--warm); border:1px solid var(--line);}
+.instructor-photos img {display:block; width:100%; height:auto; aspect-ratio:3/4; object-fit:contain;}
+@media(max-width:600px) {.instructor-photos {grid-template-columns:1fr; max-width:420px; margin-inline:auto;}}
+</style>
   <link rel="canonical" href="https://startsail.ru/school.html"/>
   <meta name="robots" content="index, follow, max-image-preview:large"/>
   <meta property="og:type" content="website"/>
@@ -856,6 +862,11 @@ h3 {
    </section>
 <section class="answer-section" id="instructor">
     <h2>Инструктор и школа IYT</h2>
+    <div class="instructor-photos" aria-label="Фотографии инструктора">
+     <a href="img/instructor-portrait.webp" hidden><img src="img/instructor-portrait.webp" alt="Павел Кучерков, инструктор StartSail" width="864" height="1536" loading="eager" decoding="async" onload="this.parentElement.hidden=false"></a>
+     <a href="img/instructor-helm.webp" hidden><img src="img/instructor-helm.webp" alt="Павел Кучерков за штурвалом парусной яхты" width="1152" height="1536" loading="eager" decoding="async" onload="this.parentElement.hidden=false"></a>
+     <a href="img/instructor-sailing.webp" hidden><img src="img/instructor-sailing.webp" alt="Инструктор StartSail управляет парусной яхтой" width="1152" height="1536" loading="eager" decoding="async" onload="this.parentElement.hidden=false"></a>
+    </div>
     <p>Курс ведёт Павел Кучерков. StartSail входит в сеть партнёрских школ IYT; в <a href="https://iytnet.com/index.php?Itemid=275&amp;action=groups&amp;cat=31&amp;func=show&amp;grp=1575&amp;option=com_comprofiler&amp;plugin=cbgroupjive&amp;task=pluginclass">официальном каталоге IYT</a> указаны школа StartSail № 1575 и инструктор Pavel Kucherkov № 21554.</p>
     <p>IYT Worldwide также опубликовала <a href="https://www.iytworld.com/featured-schools/welcome-to-the-iyt-network-startsail/">материал о StartSail</a>, обучении в Тивате и яхте Salona 38 «Sparta».</p>
     <p>Учебный курс длится 14 дней, занятия проходят на русском языке. На борту не более трёх учеников, каждому выделяется отдельная двухместная каюта. <a href="iyt.html">Посмотреть программу IYT Bareboat Skipper и VHF</a>.</p>
