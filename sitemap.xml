@@ -2,31 +2,22 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://startsail.ru/</loc>
-    <lastmod>2026-05-16</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://startsail.ru/school.html</loc>
-    <lastmod>2026-05-16</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://startsail.ru/iyt.html</loc>
-    <lastmod>2026-05-16</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://startsail.ru/events.html</loc>
-    <lastmod>2026-05-16</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://startsail.ru/gallery.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
 </urlset>

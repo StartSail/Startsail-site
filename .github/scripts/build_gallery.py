@@ -11,6 +11,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import quote
 from PIL import Image, ImageOps
+from build_search import build_search
 
 ROOT = Path(__file__).resolve().parents[2]
 CATEGORIES = ('training', 'regatta', 'trip', 'sparta')
@@ -174,6 +175,7 @@ def build(output):
     page = output / 'gallery.html'
     version = hashlib.sha256(data.encode()).hexdigest()[:12]
     page.write_text(page.read_text(encoding='utf-8').replace('src="gallery-data.js"', f'src="gallery-data.js?v={version}"'), encoding='utf-8')
+    build_search(output, items)
     print(f'Gallery: {len(items)} items. Website ready: {output}')
 
 
