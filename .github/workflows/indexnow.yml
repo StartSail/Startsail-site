@@ -1,0 +1,57 @@
+name: StartSail — notify IndexNow
+on:
+  workflow_run:
+    workflows: ["StartSail — publish website and gallery"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  notify:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify published site and submit canonical URLs
+        shell: bash
+        env:
+          INDEXNOW_KEY: fa26cb9216cd48c3af419a4376ae2e01
+        run: |
+          python3 - <<'PY'
+          import json, os, time, urllib.request, urllib.error, xml.etree.ElementTree as ET
+          from urllib.parse import urlsplit
+          host = 'startsail.ru'
+          base = 'https://' + host
+          key = os.environ['INDEXNOW_KEY']
+          key_url = f'{base}/{key}.txt'
+          def get(url):
+              req = urllib.request.Request(url, headers={'User-Agent': 'StartSail-IndexNow/1.0', 'Cache-Control': 'no-cache'})
+              with urllib.request.urlopen(req, timeout=15) as r:
+                  return r.read()
+          for attempt in range(5):
+              try:
+                  if get(key_url).decode().strip() != key:
+                      raise ValueError('Published verification key does not match')
+                  root = ET.fromstring(get(base + '/sitemap.xml'))
+                  urls = sorted({el.text.strip() for el in root.findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc') if el.text})
+                  if not urls or any(urlsplit(u).scheme != 'https' or urlsplit(u).netloc != host for u in urls):
+                      raise ValueError('Unexpected sitemap URLs')
+                  break
+              except Exception as exc:
+                  if attempt == 4:
+                      raise
+                  print(f'Published site check {attempt + 1}: {exc}', flush=True)
+                  time.sleep(15)
+          payload = json.dumps({'host': host, 'key': key, 'keyLocation': key_url, 'urlList': urls}).encode()
+          request = urllib.request.Request('https://api.indexnow.org/indexnow', data=payload, headers={'Content-Type': 'application/json; charset=utf-8'}, method='POST')
+          try:
+              with urllib.request.urlopen(request, timeout=30) as response:
+                  status = response.status
+          except urllib.error.HTTPError as exc:
+              print(f'IndexNow HTTP {exc.code}: {exc.read().decode(errors="replace")}')
+              raise
+          if status not in (200, 202):
+              raise RuntimeError(f'Unexpected IndexNow status {status}')
+          print(f'IndexNow HTTP {status}: submitted {len(urls)} canonical URLs (receipt only, not indexing)')
+          PY
