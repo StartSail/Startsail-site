@@ -140,6 +140,35 @@ def url(path):
     return quote(path.as_posix(), safe='/')
 
 
+def build_yacht_carousel(output, items):
+    """Keep the three supplied photographs first, then gallery photos; plan stays last."""
+    from html import escape
+    from build_search import replace_block
+    supplied = [
+        ('sparta-course-01.jpg', 'Наша яхта Sparta под парусами у знака регаты'),
+        ('sparta-course-02.jpg', 'Экипаж нашей яхты Salona 38 Sparta'),
+        ('sparta-course-03.jpg', 'Яхта Sparta под жёлтым геннакером'),
+    ]
+    slides = []
+    for filename, alt in supplied:
+        relative = Path('img') / filename
+        if (output / relative).is_file():
+            slides.append((url(relative), alt))
+        else:
+            print(f'Optional yacht photograph not yet uploaded: {relative}')
+    for item in items:
+        if item['category'] == 'sparta' and item['type'] == 'photo':
+            slides.append((item['src'], 'Наша яхта Salona 38 Sparta — фото из галереи'))
+    unique = list(dict.fromkeys(slides))
+    cards = []
+    for index, (src, alt) in enumerate(unique):
+        src, alt = escape(src, quote=True), escape(alt, quote=True)
+        loading = 'eager' if index == 0 else 'lazy'
+        cards.append(f'<figure class="yacht-slide"><a href="{src}" target="_blank" rel="noopener"><img src="{src}" alt="{alt}" loading="{loading}" decoding="async"/></a></figure>')
+    page = output / 'school.html'
+    page.write_text(replace_block(page.read_text(encoding='utf-8'), 'YACHT-PHOTOS', '\n'.join(cards)), encoding='utf-8')
+
+
 def build(output):
     if output == ROOT or output.exists():
         raise SystemExit('Choose a new output directory (do not overwrite your sources).')
@@ -175,6 +204,7 @@ def build(output):
     page = output / 'gallery.html'
     version = hashlib.sha256(data.encode()).hexdigest()[:12]
     page.write_text(page.read_text(encoding='utf-8').replace('src="gallery-data.js"', f'src="gallery-data.js?v={version}"'), encoding='utf-8')
+    build_yacht_carousel(output, items)
     build_search(output, items)
     print(f'Gallery: {len(items)} items. Website ready: {output}')
 

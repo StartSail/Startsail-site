@@ -620,6 +620,19 @@ h3 {
 .instructor-photos a:not([hidden]) {display:block; overflow:hidden; border-radius:16px; background:var(--warm); border:1px solid var(--line);}
 .instructor-photos img {display:block; width:100%; height:auto; aspect-ratio:3/4; object-fit:contain;}
 @media(max-width:600px) {.instructor-photos {grid-template-columns:1fr; max-width:420px; margin-inline:auto;}}
+
+/* Original yacht photographs, swipeable without JavaScript. */
+.yacht-carousel {position:relative; margin:24px 0 6px;}
+.yacht-track {display:flex; overflow-x:auto; scroll-snap-type:x mandatory; overscroll-behavior-x:contain; border-radius:20px; background:var(--warm); border:1px solid var(--line);}
+.yacht-slide {flex:0 0 100%; min-width:0; margin:0; scroll-snap-align:start; scroll-snap-stop:always; height:clamp(280px,52vw,560px);}
+.yacht-slide a {display:flex; height:100%; width:100%; align-items:center; justify-content:center;}
+.yacht-slide img {display:block; width:100%; height:100%; object-fit:contain;}
+.yacht-plan {background:#fff;}
+.yacht-controls:not([hidden]) {display:flex; align-items:center; justify-content:center; gap:22px; margin-top:12px;}
+.yacht-controls button {width:46px;height:46px;border:1px solid var(--line);background:white;border-radius:50%;cursor:pointer;color:var(--graphite-dark);font-size:30px;line-height:1;}
+.yacht-controls button:hover {background:var(--warm);}
+.yacht-counter {font-size:14px;font-weight:800;color:var(--graphite);font-variant-numeric:tabular-nums;}
+@media(max-width:520px){.yacht-slide {height:clamp(270px,105vw,420px);}}
 </style>
   <link rel="canonical" href="https://startsail.ru/school.html"/>
   <meta name="robots" content="index, follow, max-image-preview:large"/>
@@ -817,14 +830,44 @@ h3 {
     <p class="text">
      Практика проходит на собственной парусной яхте Salona 38 «Sparta». Это быстрая и комфортная яхта с богатым набором настроек, дает отличные возможности для обучения, путешествий и регат.
     </p>
-    <div aria-label="Изображения яхты Salona 38" class="yacht-images">
-     <figure class="yacht-image photo">
-      <img alt="Парусная яхта Salona 38" src="img/salona38_article_original_crop.jpg" width="501" height="298" loading="lazy" decoding="async"/>
-     </figure>
-     <figure class="yacht-image layout">
-      <img alt="Планировка Salona 38 с тремя каютами" src="img/salona38_layout.jpg" width="800" height="275" loading="lazy" decoding="async"/>
-     </figure>
+    <div class="yacht-carousel" role="region" aria-label="Фотографии нашей яхты Sparta">
+     <div class="yacht-track" tabindex="0" aria-label="Листайте фотографии яхты" id="yacht-track">
+      <!-- YACHT-PHOTOS:START -->
+      <!-- YACHT-PHOTOS:END -->
+      <figure class="yacht-slide yacht-plan"><a href="img/salona38_layout.jpg" target="_blank" rel="noopener"><img alt="Планировка Salona 38 с тремя каютами" src="img/salona38_layout.jpg" width="800" height="275" loading="lazy" decoding="async"/></a></figure>
+     </div>
+     <div class="yacht-controls" hidden>
+      <button type="button" class="yacht-prev" aria-label="Предыдущая фотография">‹</button>
+      <span class="yacht-counter" aria-live="polite"></span>
+      <button type="button" class="yacht-next" aria-label="Следующая фотография">›</button>
+     </div>
     </div>
+    <script>
+     (() => {
+      const carousel = document.querySelector('.yacht-carousel');
+      const track = carousel.querySelector('.yacht-track');
+      const slides = Array.from(track.querySelectorAll('.yacht-slide'));
+      const controls = carousel.querySelector('.yacht-controls');
+      const counter = carousel.querySelector('.yacht-counter');
+      if (slides.length < 2) return;
+      controls.hidden = false;
+      let selected = 0;
+      const index = () => Math.max(0, Math.min(slides.length - 1, Math.round(track.scrollLeft / (track.clientWidth || 1))));
+      const show = () => { counter.textContent = (index() + 1) + ' / ' + slides.length; };
+      const go = delta => {
+       selected = (selected + delta + slides.length) % slides.length;
+       track.scrollTo({ left: selected * track.clientWidth, behavior: 'auto' });
+       show();
+      };
+      carousel.querySelector('.yacht-prev').addEventListener('click', () => {selected=index(); go(-1);});
+      carousel.querySelector('.yacht-next').addEventListener('click', () => {selected=index(); go(1);});
+      track.addEventListener('scroll', show, {passive:true});
+      track.addEventListener('keydown', e => {
+       if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {e.preventDefault();selected=index();go(e.key === 'ArrowLeft' ? -1 : 1);}
+      });
+      show();
+     })();
+    </script>
     <div class="facts">
      <div class="fact">
       <strong>
