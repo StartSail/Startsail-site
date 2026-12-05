@@ -259,7 +259,13 @@
   </footer>
   <script src="gallery-data.js"></script>
   <script>
-   const items = window.galleryItems || [];
+   const instructorItems = [
+    {type:'photo', category:'training', src:'img/instructor-portrait.webp', poster:'img/instructor-portrait.webp', alt:'Павел Кучерков, инструктор StartSail'},
+    {type:'photo', category:'training', src:'img/instructor-helm.webp', poster:'img/instructor-helm.webp', alt:'Павел Кучерков за штурвалом парусной яхты'},
+    {type:'photo', category:'training', src:'img/instructor-sailing.webp', poster:'img/instructor-sailing.webp', alt:'Инструктор StartSail управляет парусной яхтой'}
+   ];
+   const indexedItems = window.galleryItems || [];
+   const items = [...instructorItems.filter(photo => !indexedItems.some(item => item.src === photo.src)), ...indexedItems];
    const gallery = document.getElementById('gallery');
    const viewer = document.getElementById('viewer');
    const mediaFrame = document.getElementById('mediaFrame');
@@ -293,7 +299,7 @@
      if (item.poster) {
       const img = document.createElement('img');
       img.src = item.poster;
-      img.alt = (item.type === 'video' ? 'Видео: ' : 'Фото: ') + labels[item.category] + ' — StartSail';
+      img.alt = item.alt || ((item.type === 'video' ? 'Видео: ' : 'Фото: ') + labels[item.category] + ' — StartSail');
       img.loading = 'lazy';
       img.decoding = 'async';
       img.addEventListener('error', () => {
@@ -339,7 +345,7 @@
      media.setAttribute('aria-label', 'Видео StartSail');
      media.tabIndex = 0;
     } else {
-     media.alt = 'Фотография StartSail — ' + labels[item.category];
+     media.alt = item.alt || ('Фотография StartSail — ' + labels[item.category]);
     }
     media.addEventListener('error', () => {
      if (!media.isConnected) return;
