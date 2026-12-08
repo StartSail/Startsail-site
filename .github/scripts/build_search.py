@@ -115,18 +115,6 @@ def build_events(output, events):
         raise ValueError('Missing calendar data snapshot')
     path.write_text(text, encoding='utf-8')
 
-    # Prices and dates on the course page are generated from the same CSV.
-    training = [event for event in events if event['type'] == 'training']
-    links = []
-    for event in training:
-        dates = escape(event['date_start'] + '–' + event['date_end'])
-        price = ' · ' + escape(price_label(event['price'])) if event['price'] else ''
-        links.append(f'<li><a href="events.html#{event_id(event)}">{dates}</a>{price} · свободно {event["free_places"]} из {event["total_places"]}</li>')
-    listing = '<ul class="course-dates">' + '\n'.join(links) + '</ul>' if links else '<p>Уточните новые даты по адресу <a href="mailto:info@startsail.ru">info@startsail.ru</a>.</p>'
-    path = output / 'iyt.html'
-    text = replace_block(path.read_text(encoding='utf-8'), 'COURSE-DATES', listing)
-    path.write_text(text, encoding='utf-8')
-
 
 def build_gallery_html(output, items):
     cards = []
