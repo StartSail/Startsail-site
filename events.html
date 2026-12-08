@@ -86,7 +86,7 @@ a  {
 }
 .top  {
   display: grid;
-  grid-template-columns: 1fr auto;
+  grid-template-columns: 1fr;
   gap: 24px;
   align-items: end;
   margin-bottom: 28px;
@@ -119,7 +119,7 @@ h1  {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  justify-content: flex-end;
+  justify-content: flex-start;
 }
 .filter  {
   appearance: none;
@@ -545,7 +545,11 @@ h1  {
      </button>
     </div>
    </section>
-   <p class="intro-links">Обучение проходит на русском языке. <a href="iyt.html">Программа 14-дневного курса IYT</a> · <a href="school.html#yacht">Яхта и условия проживания</a></p>
+   <section aria-live="polite" class="events" id="events">
+    <!-- EVENTS:START -->
+    <p class="message">Уточните ближайшие даты по адресу <a href="mailto:info@startsail.ru">info@startsail.ru</a>.</p>
+    <!-- EVENTS:END -->
+   </section>
    <section class="answer-section course-cost" id="course-cost" aria-labelledby="course-cost-title">
     <h2 id="course-cost-title">Что входит в стоимость обучения</h2>
     <div class="course-cost-grid">
@@ -567,11 +571,6 @@ h1  {
       </ul>
      </div>
     </div>
-   </section>
-   <section aria-live="polite" class="events" id="events">
-    <!-- EVENTS:START -->
-    <p class="message">Уточните ближайшие даты по адресу <a href="mailto:info@startsail.ru">info@startsail.ru</a>.</p>
-    <!-- EVENTS:END -->
    </section>
    <section class="mail-fallback" id="mailFallback" aria-live="polite">
     <p>
